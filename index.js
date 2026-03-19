@@ -1,7 +1,7 @@
 const express = require("express");
 const app = express();
 const cors = require("cors");
-
+app.use(express.static("dist"));
 app.use(cors());
 app.use(express.json());
 let notes = [
@@ -21,10 +21,6 @@ let notes = [
     number: "34534534",
   },
 ];
-
-app.get("/", (req, resp) => {
-  resp.send("hola");
-});
 
 app.get("/api/notes", (request, response) => {
   response.json(notes);
@@ -53,5 +49,7 @@ app.post("/api/notes", (request, response) => {
   console.log(note);
   response.json(note);
 });
-const PORT = 3001;
-app.listen(PORT, () => console.log("hola mundo en el puerto 3001"));
+const PORT = process.env.PORT || 3001;
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
+});
